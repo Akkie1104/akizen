@@ -50,5 +50,3 @@ Navigation tabs, home cards, CTA buttons, footer links, and previous/next page b
 ## Personal portfolio
 
 Open `/portfolio/` for the personal résumé and project showcase. The interactive page uses the supplied React component in `.github/scripts/msh_portfolio.tsx`. The bundled JS and CSS under `portfolio/` are ready for the existing static deployment. The demo folders have their own URLs.
-
-Edit the responsive styles directly in `portfolio/app.css`. The page uses native section links and a native project dialog.
