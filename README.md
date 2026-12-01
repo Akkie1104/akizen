@@ -46,3 +46,7 @@ The public site is now a static single-page application using hash routes:
 - `#/contact`
 
 Navigation tabs, home cards, CTA buttons, footer links, and previous/next page buttons all switch views without a full browser refresh. Hash routing was chosen because it works reliably on basic static hosting without special server rewrite rules.
+
+## Personal portfolio
+
+Open `/portfolio/` for the personal résumé and project showcase. The interactive page uses the supplied React component in `.github/scripts/msh_portfolio.tsx`. The bundled JS and CSS under `portfolio/` are ready for the existing static deployment. The demo folders have their own URLs.
