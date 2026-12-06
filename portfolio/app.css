@@ -63,3 +63,38 @@
 .portfolio-lede { font-size: 1rem; line-height: 1.5; }
 .portfolio-detail-title { font-size: clamp(1.8rem, 4.1vw, 3.25rem); line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .portfolio-card-summary { margin: 0 0 .95rem; font-size: .95rem; line-height: 1.5; }
+
+/* Layout polish. Reuse the portfolio's existing surfaces and accents. */
+.portfolio-intro { min-height: min(70svh, 38rem); padding-block: 2.5rem 1rem; }
+.portfolio-intro-copy { margin-top: 1.5rem; }
+.portfolio-intro-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.portfolio-cta { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.75rem; padding:.625rem 1rem; border:1px solid #0891b2; border-radius:.5rem; font-weight:600; font-size:.93rem; line-height:1.35; text-align:center; transition:box-shadow .2s; }
+.portfolio-cta--primary { background:#0891b2; color:#111111; }
+.dark .portfolio-cta { border-color:#00e5ff; }
+.dark .portfolio-cta--primary { background:#00e5ff; }
+.portfolio-cta--secondary { background:transparent; color:#1a1a1a; }
+.dark .portfolio-cta--secondary { color:#00e5ff; }
+.portfolio-cta:hover { box-shadow:0 0 16px #0891b24d; }
+.portfolio-cta:focus-visible, .portfolio-card-link:focus-visible, .portfolio-contact-card a:focus-visible { outline:2px solid #7e22ce; outline-offset:3px; }
+.dark .portfolio-cta:focus-visible, .dark .portfolio-card-link:focus-visible, .dark .portfolio-contact-card a:focus-visible { outline-color:#00e5ff; }
+.portfolio-project-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; max-width:54rem; }
+.portfolio-card-art { aspect-ratio:16/9; margin-bottom:1rem; }
+.portfolio-card-body { display:flex; flex-direction:column; flex:1; }
+.portfolio-card-link { display:flex; align-items:center; gap:.5rem; align-self:flex-start; min-height:2.75rem; margin-top:.5rem; font-size:.95rem; font-weight:600; color:#0891b2; }
+.dark .portfolio-card-link { color:#00e5ff; }
+.portfolio-card-link::after { position:absolute; content:""; inset:0; border-radius:2rem; }
+.portfolio-project-card:focus-within { outline:2px solid #7e22ce; outline-offset:3px; }
+.dark .portfolio-project-card:focus-within { outline-color:#00e5ff; }
+.portfolio-project-dialog { margin:0; width:100%; max-width:none; height:100%; max-height:none; color:inherit; overscroll-behavior:contain; }
+.portfolio-project-dialog:not([open]) { display:none; }
+.portfolio-project-dialog::backdrop { background:#111111a8; }
+.portfolio-detail-copy { gap:1rem; }
+.portfolio-contact-grid { display:grid; gap:1.5rem; }
+.portfolio-contact-card { padding:clamp(1.25rem,4vw,2.5rem); display:flex; flex-direction:column; align-items:flex-start; gap:1rem; }
+.portfolio-email-address { font-size:1rem; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:.2em; }
+.portfolio-contact-links { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; width:100%; padding-top:1rem; font-size:.92rem; }
+.portfolio-contact-links a { display:inline-flex; align-items:center; gap:.25rem; min-height:2rem; text-decoration:underline; text-underline-offset:.2em; }
+.portfolio-contact-links span { align-self:center; }
+@media (min-width: 640px) { .portfolio-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; } }
+@media (min-width: 960px) { .portfolio-contact-grid { grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:3rem; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-cta { transition:none; } }
