@@ -266,12 +266,14 @@ const HomeView = ({ setView }) => {
         <div className="portfolio-intro-copy">
           <span className="font-mono text-sm text-gray-600 italic mb-4 block ml-2 sm:ml-8">&lt;h1&gt;</span>
           
-          <h1 aria-label="Hi, I’m Hakim" className="portfolio-intro-title font-black leading-[1.05] tracking-tighter text-[#1a1a1a] dark:text-white pl-3 sm:pl-8 md:pl-16 relative z-10">
-            Hi, I'm <span className="relative inline-block">
+          <h1 aria-label="Hi, I’m Hakim, web developer" className="portfolio-intro-title font-black leading-[1.05] tracking-tighter text-[#1a1a1a] dark:text-white pl-3 sm:pl-8 md:pl-16 relative z-10">
+            Hi,<br />
+            I'm <span className="relative inline-block">
               <span aria-hidden="true" className="text-[#00e5ff] absolute -left-[3px] opacity-80 mix-blend-screen select-none">H</span>
               <span aria-hidden="true" className="text-[#ff0055] absolute -right-[3px] opacity-80 mix-blend-screen select-none">H</span>
               <span className="relative z-10">H</span>
-            </span>akim<span aria-hidden="true" className="animate-pulse text-[#00e5ff]">_</span>
+            </span>akim,<br />
+            web developer<span aria-hidden="true" className="animate-pulse text-[#00e5ff]">_</span>
           </h1>
           
           <span className="font-mono text-sm text-gray-600 italic mt-4 block ml-2 sm:ml-8">&lt;/h1&gt;</span>
