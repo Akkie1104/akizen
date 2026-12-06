@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ArrowUpRight, X, Mail, Phone, MapPin, Menu, Hexagon, Code, GraduationCap, Briefcase, Monitor, BookOpen, Award, Layers, Mic } from 'lucide-react';
 
 // --- DATA SOURCE ---
@@ -137,10 +136,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col items-center justify-between w-24 h-screen fixed left-0 top-0 bg-[#e8e8ce] dark:bg-[#111111] border-r border-[#1a1a1a]/10 dark:border-white/5 z-50 py-8 shadow-xl">
-        <div 
-          className="cursor-pointer flex flex-col items-center gap-2"
-          onClick={() => setView('home')}
-        >
+        <button type="button" aria-label="Portfolio home" className="portfolio-wordmark cursor-pointer flex flex-col items-center gap-2" onClick={() => setView('home')}>
           <div className="relative flex items-center justify-center">
              <span className="font-black text-4xl tracking-tighter text-white">
                <span className="text-[#00e5ff] absolute -left-[2px] opacity-80 mix-blend-screen">H</span>
@@ -149,14 +145,16 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
              </span>
           </div>
           <span className="text-white/50 text-[10px] mt-2">Web Developer</span>
-        </div>
+        </button>
 
-        <nav className="flex flex-col w-full border-t border-white/5">
+        <nav aria-label="Portfolio navigation" className="flex flex-col w-full border-t border-white/5">
           {navItems.map(item => (
             <button
               key={item.id}
+              type="button"
+              aria-current={currentView === item.id ? 'page' : undefined}
               onClick={() => setView(item.id)}
-              className={`relative w-full py-6 text-sm transition-all duration-300 border-b border-white/5 ${
+              className={`portfolio-nav-button relative w-full py-6 text-sm transition-all duration-300 border-b border-white/5 ${
                 currentView === item.id 
                   ? 'text-[#00e5ff] font-bold bg-white/5' 
                   : 'text-gray-500 hover:text-white hover:bg-white/5'
@@ -168,7 +166,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
         </nav>
 
         <div className="flex gap-4 pb-8">
-          <button onClick={toggleTheme} className="group relative text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">
+          <button type="button" aria-label="Switch color theme" onClick={toggleTheme} className="group relative text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">
             {theme === 'dark' ? <Sun size={24} /> : <Moon size={24} />}
             <span className="absolute left-full ml-4 px-3 py-1 bg-[#1a1a1a] text-white dark:bg-white dark:text-[#111111] text-xs font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">
               Toggle Theme
@@ -179,33 +177,33 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
 
       {/* Mobile Header */}
       <header className="md:hidden sticky h-16 top-0 z-50 bg-[#f5f5dc]/90 dark:bg-[#1a1a1a]/90 backdrop-blur-xl border-b border-[#1a1a1a]/10 dark:border-white/10 flex justify-between items-center px-6 py-4">
-        <div className="flex items-center gap-2 text-[#0891b2] dark:text-[#00e5ff]" onClick={() => setView('home')}>
+        <button type="button" aria-label="Portfolio home" className="flex items-center gap-2 text-[#0891b2] dark:text-[#00e5ff]" onClick={() => { setView('home'); setMobileOpen(false); }}>
           <Hexagon size={28} />
           <span className="font-bold text-sm text-[#1a1a1a] dark:text-white">MSH</span>
-        </div>
+        </button>
         <div className="flex items-center gap-4">
-          <button onClick={toggleTheme} className="p-2 text-[#1a1a1a] dark:text-white">
+          <button type="button" aria-label="Switch color theme" onClick={toggleTheme} className="p-2 text-[#1a1a1a] dark:text-white">
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 text-[#1a1a1a] dark:text-white">
+          <button type="button" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="portfolio-mobile-navigation" onClick={() => setMobileOpen(open => !open)} className="p-2 text-[#1a1a1a] dark:text-white">
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div 
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+        <nav hidden={!mobileOpen} id="portfolio-mobile-navigation" aria-label="Mobile portfolio navigation" 
+
+
+
             className="md:hidden fixed top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto left-0 w-full z-40 bg-[#e8e8ce]/95 dark:bg-[#111111]/95 backdrop-blur-2xl border-b border-[#1a1a1a]/10 dark:border-white/10"
           >
             <div className="flex flex-col p-6 gap-6">
               {navItems.map(item => (
                 <button
                   key={item.id}
+                  type="button"
+                  aria-current={currentView === item.id ? 'page' : undefined}
                   onClick={() => { setView(item.id); setMobileOpen(false); }}
                   className={`flex items-center gap-4 text-sm font-mono p-4 rounded-xl ${
                     currentView === item.id ? 'bg-[#0891b2]/10 dark:bg-[#00e5ff]/10 text-[#0891b2] dark:text-[#00e5ff] font-bold' : 'text-[#1a1a1a] dark:text-gray-400'
@@ -215,9 +213,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
                 </button>
               ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </nav>
     </>
   );
 };
@@ -247,11 +243,11 @@ const HomeView = ({ setView }) => {
   const eduIcons = [<GraduationCap size={32} />, <BookOpen size={32} />, <Award size={32} />];
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+    <div 
+
+
+
+
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 md:pt-10 pb-16 md:pb-32 relative z-10"
     >
       {/* Code Themed Hero Section */}
@@ -421,7 +417,7 @@ const HomeView = ({ setView }) => {
           </div>
         </div>
       </section>
-    </motion.div>
+    </div>
   );
 };
 
@@ -457,11 +453,11 @@ const ProjectsView = () => {
     : PROJECTS.filter(p => p.category === filter);
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+    <div 
+
+
+
+
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 lg:pt-20 pb-16 lg:pb-32 min-h-screen relative z-10"
     >
       <div className="portfolio-project-intro border-b border-[#1a1a1a]/10 dark:border-white/10 relative">
@@ -492,15 +488,14 @@ const ProjectsView = () => {
       </div>
 
       {/* Grid */}
-      <motion.div layout className="portfolio-project-grid">
-        <AnimatePresence>
+      <div className="portfolio-project-grid">
           {filteredProjects.map(project => (
-            <motion.article 
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3 }}
+            <article 
+
+
+
+
+
               key={project.id} 
               className="portfolio-project-card relative flex flex-col bg-white/60 dark:bg-[#111111]/60 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 p-4 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-[#0891b2]/50 dark:hover:border-[#00e5ff]/50 transition-all"
             >
@@ -532,10 +527,9 @@ const ProjectsView = () => {
                   View project <ArrowUpRight aria-hidden="true" size={16} />
                 </button>
               </div>
-            </motion.article>
+            </article>
           ))}
-        </AnimatePresence>
-      </motion.div>
+      </div>
 
       {/* Render above the animated view so the mobile header cannot cover Close. */}
       {selectedProject && createPortal(
@@ -606,15 +600,15 @@ const ProjectsView = () => {
               </div>
             </div>
           </dialog>, document.body)}
-    </motion.div>
+    </div>
   );
 };
 
 const ContactView = () => (
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -12 }}
+  <div
+
+
+
     className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 lg:pt-20 pb-16 lg:pb-32 relative z-10"
   >
     <div className="portfolio-contact-grid">
@@ -634,7 +628,7 @@ const ContactView = () => (
         </div>
       </div>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 4. Footer
@@ -679,10 +673,16 @@ const viewFromHash = () => {
 export default function App() {
   const [view, setCurrentView] = useState(viewFromHash);
   const setView = (next) => {
-    if (next === viewFromHash()) return;
-    const url = new URL(window.location.href);
-    url.hash = next === 'home' ? '' : next;
-    window.history.pushState(null, '', url);
+    if (next !== viewFromHash()) {
+      const url = new URL(window.location.href);
+      url.hash = next === 'home' ? '' : next;
+      try {
+        window.history.pushState(null, '', url);
+      } catch {
+        // Keep the page usable if a browser rate-limits history updates.
+        window.location.hash = url.hash;
+      }
+    }
     setCurrentView(next);
   };
 
@@ -695,7 +695,14 @@ export default function App() {
       window.removeEventListener('popstate', syncView);
     };
   }, []);
-  useEffect(() => window.scrollTo(0, 0), [view]);
+  const viewRegion = useRef(null);
+  const previousView = useRef(view);
+  useLayoutEffect(() => {
+    if (previousView.current === view) return;
+    previousView.current = view;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    viewRegion.current?.focus({ preventScroll: true });
+  }, [view]);
   const [theme, setTheme] = useState('dark'); // Default to dark for this concept
 
   useEffect(() => {
@@ -748,12 +755,10 @@ export default function App() {
         
         {/* Main Content Area matching Sidebar offset */}
         <div className="min-w-0 flex-1 md:ml-24 flex flex-col min-h-screen">
-          <main className="flex-grow relative z-10">
-            <AnimatePresence mode="wait">
+          <main ref={viewRegion} tabIndex={-1} className="portfolio-view flex-grow relative z-10">
               {view === 'home' && <HomeView key="home" setView={setView} />}
               {view === 'projects' && <ProjectsView key="projects" />}
               {view === 'contact' && <ContactView key="contact" />}
-            </AnimatePresence>
           </main>
           <Footer />
         </div>

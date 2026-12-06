@@ -101,3 +101,16 @@
 /* Match the dark-on-light text in the cards without adding a new accent. */
 html:not(.dark) .portfolio-card-link { color:#1a1a1a; }
 .portfolio-card-link:hover { text-decoration:underline; text-underline-offset:.2em; }
+
+/* Swap views directly; no route waits on an exit animation or starts invisible. */
+html { background: #f5f5dc; color-scheme: light; }
+html.dark { background: #111111; color-scheme: dark; }
+.portfolio-view:focus { outline: none; }
+.portfolio-nav-button:focus-visible, .portfolio-wordmark:focus-visible { outline: 2px solid #7e22ce; outline-offset: -3px; }
+.dark .portfolio-nav-button:focus-visible, .dark .portfolio-wordmark:focus-visible { outline-color: #00e5ff; }
+html:not(.dark) .portfolio-nav-button { color: #1a1a1a; }
+html:not(.dark) .portfolio-nav-button[aria-current="page"] { background: #0891b226; }
+html:not(.dark) .portfolio-wordmark span:not([class*="absolute"]) { color: #1a1a1a; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
+}
