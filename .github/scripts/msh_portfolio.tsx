@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ArrowUpRight, X, Mail, Phone, MapPin, Menu, Hexagon, Code, GraduationCap, Briefcase, Monitor, BookOpen, Award, Layers, Mic } from 'lucide-react';
 
@@ -88,6 +89,7 @@ const PROJECTS = [
   {
     id: 'prj-1',
     title: "Yayasan Bank Rakyat",
+    artwork: { file: "yayasan-bank-rakyat.png", kind: "logo", alt: "" },
     category: "Web Development",
     year: "2023",
     shortDesc: "Corporate website development and continuous maintenance.",
@@ -100,6 +102,7 @@ const PROJECTS = [
   {
     id: 'prj-2',
     title: "FAMA Web Portal",
+    artwork: { file: "fama.png", kind: "logo", alt: "" },
     category: "Web Development",
     year: "2023",
     shortDesc: "Digital web portal development and structural management.",
@@ -112,6 +115,7 @@ const PROJECTS = [
   {
     id: 'prj-3',
     title: "C++ Rush",
+    artwork: { file: "cpp-rush-title.webp", kind: "screenshot", alt: "C++ Rush title screen displayed on a laptop" },
     category: "Application",
     year: "2022",
     shortDesc: "Gamified educational application for learning C++.",
@@ -230,6 +234,25 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
         )}
       </AnimatePresence>
     </>
+  );
+};
+
+const ProjectArtwork = ({ project, detail = false }) => {
+  const [failed, setFailed] = useState(false);
+  const artwork = project.artwork;
+  return (
+    <div className={`portfolio-artwork portfolio-artwork--${detail ? 'detail' : 'card'} portfolio-artwork--${artwork?.kind ?? 'logo'}`}>
+      {artwork && !failed ? (
+        <img
+          src={`./images/${artwork.file}`}
+          alt={detail ? artwork.alt : ''}
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="portfolio-artwork__fallback" aria-hidden="true">{project.title}</span>
+      )}
+    </div>
   );
 };
 
@@ -472,9 +495,7 @@ const ProjectsView = () => {
               onClick={() => setSelectedProject(project)}
             >
               <div className="aspect-[4/3] w-full bg-[#f5f5dc] dark:bg-[#1a1a1a] border border-[#1a1a1a]/10 dark:border-white/5 rounded-[1.5rem] mb-6 flex items-center justify-center relative overflow-hidden">
-                <div className="w-20 h-20 border border-[#1a1a1a]/20 dark:border-white/20 flex items-center justify-center rotate-12 group-hover:rotate-0 group-hover:scale-110 group-hover:border-[#0891b2] dark:group-hover:border-[#00e5ff] transition-all duration-500 rounded-2xl bg-white/50 dark:bg-black/20 backdrop-blur-md z-10">
-                  <Code className="text-[#7e22ce] dark:text-[#a855f7] group-hover:text-[#0891b2] dark:group-hover:text-[#00e5ff] transition-colors" size={32} />
-                </div>
+                <ProjectArtwork project={project} />
                 <div className="absolute inset-0 bg-[#1a1a1a]/5 dark:bg-white/5 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-all flex items-center justify-center z-20">
                   <div className="bg-[#1a1a1a] dark:bg-white text-white dark:text-[#111111] rounded-full px-6 py-3 font-mono text-xs font-bold uppercase flex items-center gap-2 shadow-xl">
                     View Project <ArrowUpRight size={16} />
@@ -501,8 +522,8 @@ const ProjectsView = () => {
         </AnimatePresence>
       </motion.div>
 
-      {/* Project Modal */}
-      <AnimatePresence>
+      {/* Render above the animated view so the mobile header cannot cover Close. */}
+      {createPortal(<AnimatePresence>
         {selectedProject && (
           <motion.div 
             initial={{ opacity: 0 }}
@@ -514,6 +535,7 @@ const ProjectsView = () => {
             <div className="sticky top-0 bg-[#f5f5dc]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-xl border-b border-[#1a1a1a]/10 dark:border-white/10 px-6 py-4 flex justify-between items-center z-10 shadow-sm">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0891b2] dark:text-[#00e5ff]">&lt;Project Details /&gt;</span>
               <button 
+                aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
                 className="p-3 bg-white/50 dark:bg-black/20 backdrop-blur-md rounded-full border border-[#1a1a1a]/20 dark:border-white/20 hover:bg-[#1a1a1a] dark:hover:bg-white hover:text-white dark:hover:text-[#111111] transition-all flex items-center justify-center text-[#1a1a1a] dark:text-white"
               >
@@ -534,11 +556,7 @@ const ProjectsView = () => {
                     </div>
                   </div>
 
-                  {/* Large Image Placeholder */}
-                  <div className="aspect-video w-full bg-[#e8e8ce] dark:bg-[#111111] rounded-[2rem] border border-[#1a1a1a]/10 dark:border-white/5 flex items-center justify-center shadow-inner relative overflow-hidden">
-                    <Hexagon className="absolute text-[#1a1a1a]/5 dark:text-white/5 w-[120%] h-[120%] -rotate-12" strokeWidth={0.5}/>
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#1a1a1a]/40 dark:text-gray-500 z-10">[ Project Image Placeholder ]</span>
-                  </div>
+                  <ProjectArtwork key={selectedProject.id} project={selectedProject} detail />
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
                     <div className="bg-white/40 dark:bg-[#1a1a1a]/40 p-8 rounded-[2rem] border border-[#1a1a1a]/10 dark:border-white/10">
@@ -581,7 +599,7 @@ const ProjectsView = () => {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </motion.div>
   );
 };
