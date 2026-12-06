@@ -11,16 +11,20 @@
 }
 .portfolio-artwork--card { position: absolute; inset: 0; }
 .portfolio-artwork--detail {
+  position: relative;
   aspect-ratio: 16 / 9;
   border: 1px solid #d8dedb;
   border-radius: 1.5rem;
 }
 .portfolio-artwork img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 82%;
   height: 72%;
   object-fit: contain;
 }
-.portfolio-artwork--logo img { max-width: 29rem; }
+.portfolio-artwork--logo img { max-width: 29rem; max-height: 9rem; }
 .portfolio-artwork--screenshot { background: #393344; color: #fff; }
 .portfolio-artwork--screenshot img {
   width: 100%;

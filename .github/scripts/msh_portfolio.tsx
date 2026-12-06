@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ArrowUpRight, X, Mail, Phone, MapPin, Menu, Hexagon, Code, GraduationCap, Briefcase, Monitor, BookOpen, Award, Layers, Mic } from 'lucide-react';
 
@@ -521,8 +522,8 @@ const ProjectsView = () => {
         </AnimatePresence>
       </motion.div>
 
-      {/* Project Modal */}
-      <AnimatePresence>
+      {/* Render above the animated view so the mobile header cannot cover Close. */}
+      {createPortal(<AnimatePresence>
         {selectedProject && (
           <motion.div 
             initial={{ opacity: 0 }}
@@ -534,6 +535,7 @@ const ProjectsView = () => {
             <div className="sticky top-0 bg-[#f5f5dc]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-xl border-b border-[#1a1a1a]/10 dark:border-white/10 px-6 py-4 flex justify-between items-center z-10 shadow-sm">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0891b2] dark:text-[#00e5ff]">&lt;Project Details /&gt;</span>
               <button 
+                aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
                 className="p-3 bg-white/50 dark:bg-black/20 backdrop-blur-md rounded-full border border-[#1a1a1a]/20 dark:border-white/20 hover:bg-[#1a1a1a] dark:hover:bg-white hover:text-white dark:hover:text-[#111111] transition-all flex items-center justify-center text-[#1a1a1a] dark:text-white"
               >
@@ -597,7 +599,7 @@ const ProjectsView = () => {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </motion.div>
   );
 };
