@@ -1,0 +1,66 @@
+/* Portfolio-only motion. No interaction or content waits for an animation. */
+.portfolio-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+}
+.portfolio-browser-stack {
+  --browser-accent: #0891b2;
+  --browser-purple: #7e22ce;
+  --browser-front: #f5f5e6;
+  --browser-rear: #e5e4db;
+  --browser-outline: #8382a2;
+  --browser-rule: #777c8b;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(11rem, 42vw, 17.5rem);
+  justify-self: center;
+  background: radial-gradient(ellipse at center, #0891b20e, transparent 65%);
+}
+.dark .portfolio-browser-stack {
+  --browser-accent: #00e5ff;
+  --browser-purple: #a855f7;
+  --browser-front: #151c24;
+  --browser-rear: #202633;
+  --browser-outline: #596176;
+  --browser-rule: #495467;
+}
+.portfolio-browser-stack > svg, .portfolio-browser-stack > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portfolio-browser-stack[data-scene-ready] > svg { visibility: hidden; }
+.portfolio-browser-front { fill: var(--browser-front); stroke: var(--browser-accent); }
+.portfolio-browser-rear { fill: var(--browser-rear); stroke: var(--browser-outline); }
+.portfolio-browser-rule { stroke: var(--browser-rule); }
+.portfolio-browser-accent { stroke: var(--browser-accent); }
+.portfolio-browser-purple { stroke: var(--browser-purple); }
+.portfolio-browser-dot { fill: var(--browser-accent); }
+@media (min-width: 900px) {
+  .portfolio-intro { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(.5rem, 2vw, 2.25rem); }
+  .portfolio-intro-title { font-size: clamp(2rem, calc(10vw - 3rem), 4.25rem); }
+  .portfolio-browser-stack { height: clamp(16rem, 31vw, 24rem); }
+}
+@media (max-width: 899px) {
+  .portfolio-intro { min-height: 0; }
+  .portfolio-browser-stack { max-width: 28rem; margin: .65rem 0 -1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-intro-copy { animation: portfolio-intro-settle 460ms cubic-bezier(.2,.8,.2,1) both; }
+  .portfolio-intro-title .animate-pulse { animation-iteration-count: 2; }
+  .portfolio-cta svg, .portfolio-card-link svg { transition: transform 170ms ease-out; }
+  .portfolio-cta:is(:hover,:focus-visible) svg, .portfolio-card-link:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .portfolio-project-card:hover { transform: translateY(-3px); }
+}
+@keyframes portfolio-intro-settle {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
