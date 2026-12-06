@@ -13,8 +13,8 @@ const EXPERIENCE = [
     period: "Dec 2025 - Present",
     details: [
       "Maintain WordPress websites and custom client systems.",
-      "Work on AutoCount connectors, system integration and technical troubleshooting.",
-      "Use Git, AI-assisted development and documented validation workflows."
+      "Troubleshoot client systems and work on integrations, including AutoCount connectors.",
+      "Use Git and AI-assisted tools, and document how I test changes."
     ]
   },
   {
@@ -23,9 +23,9 @@ const EXPERIENCE = [
     company: "5R Strategic Consultancy Sdn Bhd",
     period: "2023 - 2025",
     details: [
-      "Web development using WordPress for Yayasan Bank Rakyat.",
-      "Maintaining and conducting quality checking for websites.",
-      "Database management and optimization."
+      "Built WordPress pages for Yayasan Bank Rakyat.",
+      "Maintained websites and checked that changes worked.",
+      "Managed and optimised databases."
     ]
   },
   {
@@ -34,9 +34,9 @@ const EXPERIENCE = [
     company: "Mentol Creative Studio",
     period: "2023",
     details: [
-      "Scheduled daily social media postings and conducted quality checking.",
-      "Web development using WordPress.",
-      "Provided general IT technical support."
+      "Scheduled and checked daily social media posts.",
+      "Built pages in WordPress.",
+      "Provided IT support."
     ]
   },
   {
@@ -92,9 +92,9 @@ const PROJECTS = [
     artwork: { file: "yayasan-bank-rakyat.png", kind: "logo", alt: "" },
     category: "Web Development",
     year: "2023",
-    shortDesc: "Corporate website development and continuous maintenance.",
-    problem: "Required a scalable, accessible, and highly available corporate portal to serve stakeholders and the general public with up-to-date foundation information.",
-    contribution: "Developed structural pages, implemented the core theme using WordPress, and currently manage database integrity and routine quality checks.",
+    shortDesc: "Built and maintained WordPress pages for Yayasan Bank Rakyat.",
+    problem: "The foundation needed a public website to share its latest information.",
+    contribution: "I built pages and worked on the WordPress theme. I also helped maintain the site and test changes.",
     tech: ["WordPress", "PHP", "MySQL", "HTML", "CSS"],
     demo: "#",
     source: null
@@ -105,9 +105,9 @@ const PROJECTS = [
     artwork: { file: "cpp-rush-title.webp", kind: "screenshot", alt: "C++ Rush title screen displayed on a laptop" },
     category: "Application",
     year: "2022",
-    shortDesc: "Gamified educational application for learning C++.",
-    problem: "Students frequently struggle to grasp core C++ programming concepts. There was a need for an interactive, engaging way to learn syntax and logic.",
-    contribution: "Designed and programmed the core gameplay loop, educational modules, and logic puzzles. Awarded Gold Medal at i-Spike Innovation.",
+    shortDesc: "An educational game for people learning C++.",
+    problem: "The game gives beginners a way to practise C++ syntax and logic through short challenges.",
+    contribution: "I designed and built the core gameplay, lessons and logic puzzles. The project won a gold medal at i-Spike Innovation.",
     tech: ["C++", "Gamification", "Logic Design"],
     demo: null,
     source: "#"
@@ -119,9 +119,9 @@ const PROJECTS = [
 // 1. Reusable Minimal Header
 const SectionHeader = ({ title, index }) => (
   <div className="flex items-center gap-2 sm:gap-4 mb-6 md:mb-12 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4 relative">
-    <span className="font-mono text-xs uppercase tracking-widest text-[#7e22ce] dark:text-[#a855f7]">&lt;h2&gt;</span>
-    <h2 className="text-3xl font-sans tracking-tight uppercase text-[#1a1a1a] dark:text-white">{title}</h2>
-    <span className="font-mono text-xs uppercase tracking-widest text-[#7e22ce] dark:text-[#a855f7]">&lt;/h2&gt;</span>
+    <span className="font-mono text-xs text-[#7e22ce] dark:text-[#a855f7]">&lt;h2&gt;</span>
+    <h2 className="text-3xl font-sans tracking-tight text-[#1a1a1a] dark:text-white">{title}</h2>
+    <span className="font-mono text-xs text-[#7e22ce] dark:text-[#a855f7]">&lt;/h2&gt;</span>
   </div>
 );
 
@@ -150,7 +150,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
                H
              </span>
           </div>
-          <span className="text-white/50 text-[10px] uppercase tracking-widest mt-2">Web Developer</span>
+          <span className="text-white/50 text-[10px] mt-2">Web Developer</span>
         </div>
 
         <nav className="flex flex-col w-full border-t border-white/5">
@@ -158,7 +158,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`relative w-full py-6 text-sm uppercase tracking-widest transition-all duration-300 border-b border-white/5 ${
+              className={`relative w-full py-6 text-sm transition-all duration-300 border-b border-white/5 ${
                 currentView === item.id 
                   ? 'text-[#00e5ff] font-bold bg-white/5' 
                   : 'text-gray-500 hover:text-white hover:bg-white/5'
@@ -209,7 +209,7 @@ const Sidebar = ({ currentView, setView, theme, toggleTheme }) => {
                 <button
                   key={item.id}
                   onClick={() => { setView(item.id); setMobileOpen(false); }}
-                  className={`flex items-center gap-4 text-sm uppercase tracking-widest font-mono p-4 rounded-xl ${
+                  className={`flex items-center gap-4 text-sm font-mono p-4 rounded-xl ${
                     currentView === item.id ? 'bg-[#0891b2]/10 dark:bg-[#00e5ff]/10 text-[#0891b2] dark:text-[#00e5ff] font-bold' : 'text-[#1a1a1a] dark:text-gray-400'
                   }`}
                 >
@@ -257,44 +257,42 @@ const HomeView = ({ setView }) => {
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 md:pt-10 pb-16 md:pb-32 relative z-10"
     >
       {/* Code Themed Hero Section */}
-      <section className="flex flex-col justify-center min-h-[min(76svh,42rem)] md:min-h-[90svh] relative w-full mb-12 md:mb-20 select-none">
+      <section className="flex flex-col justify-center portfolio-intro relative w-full mb-12 md:mb-20 select-none">
         <div className="absolute top-0 left-0">
           <span className="font-mono text-sm text-gray-600 italic block mb-1">&lt;html&gt;</span>
           <span className="font-mono text-sm text-gray-600 italic block ml-4">&lt;body&gt;</span>
         </div>
         
-        <div className="mt-20">
+        <div className="portfolio-intro-copy">
           <span className="font-mono text-sm text-gray-600 italic mb-4 block ml-2 sm:ml-8">&lt;h1&gt;</span>
           
-          <h1 className="text-[clamp(2.6rem,9vw,4.5rem)] md:text-[clamp(4.5rem,8vw,7.5rem)] font-black leading-[1.05] tracking-tighter text-[#1a1a1a] dark:text-white pl-3 sm:pl-8 md:pl-16 relative z-10">
-            Hi,<br />
-            I'm <span className="relative inline-block">
-              <span className="text-[#00e5ff] absolute -left-[3px] opacity-80 mix-blend-screen select-none">H</span>
-              <span className="text-[#ff0055] absolute -right-[3px] opacity-80 mix-blend-screen select-none">H</span>
+          <h1 aria-label="Hi, I’m Hakim" className="portfolio-intro-title font-black leading-[1.05] tracking-tighter text-[#1a1a1a] dark:text-white pl-3 sm:pl-8 md:pl-16 relative z-10">
+            Hi, I'm <span className="relative inline-block">
+              <span aria-hidden="true" className="text-[#00e5ff] absolute -left-[3px] opacity-80 mix-blend-screen select-none">H</span>
+              <span aria-hidden="true" className="text-[#ff0055] absolute -right-[3px] opacity-80 mix-blend-screen select-none">H</span>
               <span className="relative z-10">H</span>
-            </span>akim,<br />
-            web developer<span className="animate-pulse text-[#00e5ff]">_</span>
+            </span>akim<span aria-hidden="true" className="animate-pulse text-[#00e5ff]">_</span>
           </h1>
           
           <span className="font-mono text-sm text-gray-600 italic mt-4 block ml-2 sm:ml-8">&lt;/h1&gt;</span>
           
           <span className="font-mono text-sm text-gray-600 italic mt-8 block ml-2 sm:ml-8">&lt;p&gt;</span>
-          <p className="pl-5 sm:pl-12 md:pl-20 text-[#1a1a1a]/60 dark:text-gray-400 font-mono text-xs md:text-sm tracking-widest my-2">
-            Front End Developer / WordPress Expert
+          <p className="pl-5 sm:pl-12 md:pl-20 text-[#1a1a1a]/60 dark:text-gray-400 portfolio-intro-subtitle my-2">
+            Web developer focused on WordPress.
           </p>
           <span className="font-mono text-sm text-gray-600 italic block ml-2 sm:ml-8">&lt;/p&gt;</span>
           
           <div className="mt-12 pl-3 sm:pl-8 md:pl-16">
             <button 
               onClick={() => setView('contact')} 
-              className="group relative px-10 py-4 bg-transparent border border-[#00e5ff] text-[#00e5ff] tracking-widest font-mono text-sm overflow-hidden transition-colors hover:shadow-[0_0_15px_rgba(0,229,255,0.3)]"
+              className="group relative px-10 py-4 bg-transparent border border-[#00e5ff] text-[#00e5ff] font-mono text-sm overflow-hidden transition-colors hover:shadow-[0_0_15px_rgba(0,229,255,0.3)]"
             >
-              <span className="relative z-10 transition-colors duration-300">Contact me!</span>
+              <span className="relative z-10 transition-colors duration-300">Contact me</span>
             </button>
           </div>
         </div>
 
-        <div className="hidden sm:flex absolute right-0 top-1/2 -rotate-90 origin-right text-gray-600 font-mono text-xs tracking-widest items-center gap-4">
+        <div className="hidden sm:flex absolute right-0 top-1/2 -rotate-90 origin-right text-gray-600 font-mono text-xs items-center gap-4">
            scroll down <span className="rotate-90">→</span>
         </div>
       </section>
@@ -323,11 +321,11 @@ const HomeView = ({ setView }) => {
                             </div>
                             <div className="pt-1">
                                <h3 className="text-xl md:text-2xl font-bold text-[#1a1a1a] dark:text-white leading-tight mb-2">{exp.role}</h3>
-                               <p className="font-mono uppercase text-xs md:text-sm tracking-widest text-[#0891b2] dark:text-[#00e5ff] font-bold">{exp.company}</p>
+                               <p className="font-mono text-xs md:text-sm text-[#0891b2] dark:text-[#00e5ff] font-bold">{exp.company}</p>
                             </div>
                           </div>
                           
-                          <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/60 dark:text-gray-400 mt-6 md:mt-1 px-4 py-2 rounded-xl whitespace-nowrap self-start shadow-inner bg-[#1a1a1a]/5 dark:bg-white/5">
+                          <span className="font-mono text-[10px] md:text-xs font-bold text-[#1a1a1a]/60 dark:text-gray-400 mt-6 md:mt-1 px-4 py-2 rounded-xl whitespace-nowrap self-start shadow-inner bg-[#1a1a1a]/5 dark:bg-white/5">
                             {exp.period}
                           </span>
                         </div>
@@ -357,7 +355,7 @@ const HomeView = ({ setView }) => {
               </div>
               
               <div className="flex justify-between items-start mb-8 relative z-10">
-                <span className="font-mono text-[13px] text-[#1a1a1a]/60 dark:text-gray-400 block font-bold tracking-widest pt-1 border-b-2 border-[#0891b2] dark:border-[#00e5ff] pb-1">
+                <span className="font-mono text-[13px] text-[#1a1a1a]/60 dark:text-gray-400 block font-bold pt-1 border-b-2 border-[#0891b2] dark:border-[#00e5ff] pb-1">
                   {edu.period}
                 </span>
                 {edu.logo && (
@@ -367,7 +365,7 @@ const HomeView = ({ setView }) => {
                 )}
               </div>
               
-              <h3 className="text-[20px] leading-[1.3] font-black uppercase tracking-tight mb-4 flex-grow text-[#1a1a1a] dark:text-white relative z-10">
+              <h3 className="text-[20px] leading-[1.3] font-black tracking-tight mb-4 flex-grow text-[#1a1a1a] dark:text-white relative z-10">
                 {edu.degree}
               </h3>
               
@@ -376,7 +374,7 @@ const HomeView = ({ setView }) => {
               </p>
               
               <div className="mt-auto pt-6 border-t border-[#1a1a1a]/10 dark:border-white/10 w-full relative z-10">
-                <span className="font-mono text-sm uppercase font-bold text-[#7e22ce] dark:text-[#a855f7] tracking-wider drop-shadow-sm">
+                <span className="font-mono text-sm font-bold text-[#7e22ce] dark:text-[#a855f7] tracking-wider drop-shadow-sm">
                   {edu.highlight}
                 </span>
               </div>
@@ -392,7 +390,7 @@ const HomeView = ({ setView }) => {
           <div className="flex flex-col gap-8 bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/5 p-8 rounded-[2rem]">
             {SKILLS.map((skillGroup, idx) => (
               <div key={idx} className="border-b border-[#1a1a1a]/10 dark:border-white/10 pb-6 last:border-0 last:pb-0">
-                <h4 className="font-mono text-[#0891b2] dark:text-[#00e5ff] font-bold tracking-widest text-xs uppercase mb-4">{skillGroup.category}</h4>
+                <h4 className="font-mono text-[#0891b2] dark:text-[#00e5ff] font-bold text-xs mb-4">{skillGroup.category}</h4>
                 <div className="flex flex-wrap gap-2">
                   {skillGroup.items.map((skill, i) => (
                     <span key={i} className="px-4 py-2 bg-white/80 dark:bg-[#1a1a1a]/80 border border-[#1a1a1a]/10 dark:border-white/10 rounded-lg text-sm font-mono text-[#1a1a1a] dark:text-gray-300 hover:border-[#7e22ce] dark:hover:border-[#a855f7] hover:text-[#7e22ce] dark:hover:text-[#a855f7] transition-colors cursor-default shadow-sm font-bold">
@@ -412,10 +410,10 @@ const HomeView = ({ setView }) => {
               <Award size={64} strokeWidth={1} className="opacity-20 group-hover:opacity-100 transition-opacity duration-500 transform group-hover:scale-110" />
             </div>
             <div className="relative z-10">
-              <span className="font-mono text-xs uppercase tracking-widest bg-[#7e22ce] dark:bg-[#a855f7] text-white dark:text-[#111111] px-4 py-2 rounded-full inline-block mb-8 font-bold shadow-md">Gold Medal</span>
-              <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter mb-4 text-[#1a1a1a] dark:text-white">i-Spike Innovation</h3>
-              <p className="text-[#0891b2] dark:text-[#00e5ff] font-mono mb-6 text-xl border-b border-[#1a1a1a]/10 dark:border-white/10 pb-6">C++ Gamification — C++ Rush</p>
-              <p className="text-sm text-[#1a1a1a]/80 dark:text-gray-300 leading-relaxed font-sans">Awarded for designing and developing an interactive educational gamification tool aimed at simplifying complex C++ programming concepts.</p>
+              <span className="font-mono text-xs bg-[#7e22ce] dark:bg-[#a855f7] text-white dark:text-[#111111] px-4 py-2 rounded-full inline-block mb-8 font-bold shadow-md">Gold Medal</span>
+              <h3 className="text-3xl sm:text-4xl font-black tracking-tighter mb-4 text-[#1a1a1a] dark:text-white">i-Spike Innovation</h3>
+              <p className="text-[#0891b2] dark:text-[#00e5ff] font-mono mb-6 text-xl border-b border-[#1a1a1a]/10 dark:border-white/10 pb-6">C++ Rush</p>
+              <p className="text-sm text-[#1a1a1a]/80 dark:text-gray-300 leading-relaxed font-sans">C++ Rush won gold for turning beginner programming lessons into a game.</p>
             </div>
           </div>
         </div>
@@ -442,11 +440,11 @@ const ProjectsView = () => {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 lg:pt-20 pb-16 lg:pb-32 min-h-screen relative z-10"
     >
-      <div className="mb-16 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-12 relative">
+      <div className="portfolio-project-intro border-b border-[#1a1a1a]/10 dark:border-white/10 relative">
         <span className="font-mono text-sm text-[#7e22ce] dark:text-[#a855f7] italic mb-4 block">&lt;section id="projects"&gt;</span>
-        <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase mb-6 text-[#1a1a1a] dark:text-white">Selected<br/>Works.</h1>
-        <p className="font-mono text-[#1a1a1a]/60 dark:text-gray-400 text-sm md:text-base max-w-2xl uppercase tracking-widest">
-          A collection of projects, experiments and digital solutions built through programming, creativity, and problem-solving.
+        <h1 className="portfolio-page-title font-black text-[#1a1a1a] dark:text-white">Selected work</h1>
+        <p className="portfolio-lede text-[#1a1a1a]/60 dark:text-gray-400 max-w-2xl">
+          A WordPress project and a game that teaches C++.
         </p>
       </div>
 
@@ -456,7 +454,7 @@ const ProjectsView = () => {
           <button 
             key={f}
             onClick={() => setFilter(f)}
-            className={`font-mono text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full transition-all border ${
+            className={`font-mono text-xs font-bold px-6 py-3 rounded-full transition-all border ${
               filter === f 
                 ? 'border-[#0891b2] dark:border-[#00e5ff] bg-[#0891b2] dark:bg-[#00e5ff] text-white dark:text-[#111111] shadow-[0_0_10px_rgba(8,145,178,0.4)] dark:shadow-[0_0_15px_rgba(0,229,255,0.5)]' 
                 : 'border-[#1a1a1a]/20 dark:border-white/20 bg-white/50 dark:bg-black/20 text-[#1a1a1a] dark:text-white hover:border-[#7e22ce] dark:hover:border-[#a855f7]'
@@ -484,24 +482,25 @@ const ProjectsView = () => {
               <div className="aspect-[4/3] w-full bg-[#f5f5dc] dark:bg-[#1a1a1a] border border-[#1a1a1a]/10 dark:border-white/5 rounded-[1.5rem] mb-6 flex items-center justify-center relative overflow-hidden">
                 <ProjectArtwork project={project} />
                 <div className="absolute inset-0 bg-[#1a1a1a]/5 dark:bg-white/5 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-all flex items-center justify-center z-20">
-                  <div className="bg-[#1a1a1a] dark:bg-white text-white dark:text-[#111111] rounded-full px-6 py-3 font-mono text-xs font-bold uppercase flex items-center gap-2 shadow-xl">
+                  <div className="bg-[#1a1a1a] dark:bg-white text-white dark:text-[#111111] rounded-full px-6 py-3 font-mono text-xs font-bold flex items-center gap-2 shadow-xl">
                     View Project <ArrowUpRight size={16} />
                   </div>
                 </div>
               </div>
               <div className="px-2">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold uppercase tracking-tight text-xl text-[#1a1a1a] dark:text-white">{project.title}</h3>
+                  <h3 className="font-bold tracking-tight text-xl text-[#1a1a1a] dark:text-white">{project.title}</h3>
                   <span className="font-mono text-[10px] text-white bg-[#1a1a1a] dark:bg-white dark:text-[#111111] font-bold px-3 py-1 rounded-full">{project.year}</span>
                 </div>
-                <span className="font-mono text-[#0891b2] dark:text-[#00e5ff] text-xs font-bold uppercase tracking-widest mb-4 block">{project.category}</span>
+                <span className="font-mono text-[#0891b2] dark:text-[#00e5ff] text-xs font-bold mb-4 block">{project.category}</span>
+                <p className="portfolio-card-summary text-[#1a1a1a]/80 dark:text-gray-300">{project.shortDesc}</p>
                 <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-[#1a1a1a]/10 dark:border-white/10">
                   {project.tech.slice(0,3).map(t => (
-                    <span key={t} className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#1a1a1a]/70 dark:text-gray-300 border border-[#1a1a1a]/10 dark:border-white/10 bg-white/50 dark:bg-[#1a1a1a]/50 rounded-lg px-2 py-1">
+                    <span key={t} className="text-[9px] font-mono font-bold text-[#1a1a1a]/70 dark:text-gray-300 border border-[#1a1a1a]/10 dark:border-white/10 bg-white/50 dark:bg-[#1a1a1a]/50 rounded-lg px-2 py-1">
                       {t}
                     </span>
                   ))}
-                  {project.tech.length > 3 && <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#1a1a1a]/70 dark:text-gray-300 border border-[#1a1a1a]/10 dark:border-white/10 bg-white/50 dark:bg-[#1a1a1a]/50 rounded-lg px-2 py-1">+{project.tech.length - 3}</span>}
+                  {project.tech.length > 3 && <span className="text-[9px] font-mono font-bold text-[#1a1a1a]/70 dark:text-gray-300 border border-[#1a1a1a]/10 dark:border-white/10 bg-white/50 dark:bg-[#1a1a1a]/50 rounded-lg px-2 py-1">+{project.tech.length - 3}</span>}
                 </div>
               </div>
             </motion.div>
@@ -520,7 +519,7 @@ const ProjectsView = () => {
           >
             {/* Modal Header */}
             <div className="sticky top-0 bg-[#f5f5dc]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-xl border-b border-[#1a1a1a]/10 dark:border-white/10 px-6 py-4 flex justify-between items-center z-10 shadow-sm">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0891b2] dark:text-[#00e5ff]">&lt;Project Details /&gt;</span>
+              <span className="font-mono text-xs font-bold text-[#0891b2] dark:text-[#00e5ff]">&lt;Project Details /&gt;</span>
               <button 
                 aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
@@ -535,7 +534,7 @@ const ProjectsView = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 <div className="lg:col-span-8 flex flex-col gap-8">
                   <div>
-                    <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tighter mb-4 text-[#1a1a1a] dark:text-white">{selectedProject.title}</h2>
+                    <h2 className="portfolio-detail-title font-black mb-4 text-[#1a1a1a] dark:text-white">{selectedProject.title}</h2>
                     <div className="flex gap-4 font-mono font-bold text-sm text-[#7e22ce] dark:text-[#a855f7] mb-8 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-8">
                       <span>{selectedProject.category}</span>
                       <span className="text-[#1a1a1a]/30 dark:text-white/30">|</span>
@@ -547,11 +546,11 @@ const ProjectsView = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
                     <div className="bg-white/40 dark:bg-[#1a1a1a]/40 p-8 rounded-[2rem] border border-[#1a1a1a]/10 dark:border-white/10">
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-[#0891b2] dark:text-[#00e5ff] mb-4 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4">Problem / Objective</h4>
+                      <h4 className="font-mono text-xs font-bold text-[#0891b2] dark:text-[#00e5ff] mb-4 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4">Project goal</h4>
                       <p className="text-[#1a1a1a]/80 dark:text-gray-300 text-sm leading-relaxed font-sans">{selectedProject.problem}</p>
                     </div>
                     <div className="bg-white/40 dark:bg-[#1a1a1a]/40 p-8 rounded-[2rem] border border-[#1a1a1a]/10 dark:border-white/10">
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-[#0891b2] dark:text-[#00e5ff] mb-4 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4">My Contribution</h4>
+                      <h4 className="font-mono text-xs font-bold text-[#0891b2] dark:text-[#00e5ff] mb-4 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4">My contribution</h4>
                       <p className="text-[#1a1a1a]/80 dark:text-gray-300 text-sm leading-relaxed font-sans">{selectedProject.contribution}</p>
                     </div>
                   </div>
@@ -559,7 +558,7 @@ const ProjectsView = () => {
 
                 <div className="lg:col-span-4 flex flex-col gap-8">
                   <div className="bg-white/40 dark:bg-[#1a1a1a]/40 border border-[#1a1a1a]/10 dark:border-white/10 p-8 rounded-[2rem]">
-                    <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a] dark:text-white mb-6">Technologies</h4>
+                    <h4 className="font-mono text-xs font-bold text-[#1a1a1a] dark:text-white mb-6">Technologies</h4>
                     <ul className="flex flex-col gap-3">
                       {selectedProject.tech.map(t => (
                         <li key={t} className="text-sm text-[#1a1a1a]/80 dark:text-gray-300 font-mono font-bold flex items-center gap-4">
@@ -571,12 +570,12 @@ const ProjectsView = () => {
 
                   <div className="flex flex-col gap-4">
                     {selectedProject.demo && (
-                      <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-[#0891b2] dark:bg-[#00e5ff] text-white dark:text-[#111111] rounded-[1.5rem] font-mono text-xs font-bold uppercase tracking-widest text-center hover:bg-[#1a1a1a] dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 shadow-[0_0_15px_rgba(8,145,178,0.4)] dark:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
+                      <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-[#0891b2] dark:bg-[#00e5ff] text-white dark:text-[#111111] rounded-[1.5rem] font-mono text-xs font-bold text-center hover:bg-[#1a1a1a] dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 shadow-[0_0_15px_rgba(8,145,178,0.4)] dark:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
                         Live Demo <ArrowUpRight size={18} />
                       </a>
                     )}
                     {selectedProject.source && (
-                      <a href={selectedProject.source} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-white/40 dark:bg-[#1a1a1a]/40 border border-[#1a1a1a]/20 dark:border-white/20 rounded-[1.5rem] font-mono text-xs font-bold uppercase tracking-widest text-center hover:bg-[#1a1a1a] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 text-[#1a1a1a] dark:text-white">
+                      <a href={selectedProject.source} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-white/40 dark:bg-[#1a1a1a]/40 border border-[#1a1a1a]/20 dark:border-white/20 rounded-[1.5rem] font-mono text-xs font-bold text-center hover:bg-[#1a1a1a] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 text-[#1a1a1a] dark:text-white">
                         Source Code <ArrowUpRight size={18} />
                       </a>
                     )}
@@ -616,9 +615,9 @@ const ContactView = () => {
         <div className="flex flex-col gap-12">
           <div>
             <span className="font-mono text-sm text-[#7e22ce] dark:text-[#a855f7] italic mb-4 block">&lt;section id="contact"&gt;</span>
-            <h1 className="text-[clamp(2.5rem,9vw,5rem)] xl:text-[clamp(3.8rem,5vw,4.75rem)] font-black tracking-tighter uppercase mb-8 leading-[0.9] text-[#1a1a1a] dark:text-white">Let's build<br/>something<br/><span className="text-[#0891b2] dark:text-[#00e5ff] font-sans drop-shadow-[0_0_10px_rgba(8,145,178,0.3)] dark:drop-shadow-[0_0_10px_rgba(0,229,255,0.5)] block mt-2">meaningful.</span></h1>
-            <p className="font-mono text-[#1a1a1a]/60 dark:text-gray-400 text-sm uppercase tracking-widest max-w-md mt-6 leading-relaxed">
-              Have a project, opportunity, or idea in mind? I'd be happy to connect and discuss how we can work together.
+            <h1 className="portfolio-page-title font-black mb-8 text-[#1a1a1a] dark:text-white">Get in touch</h1>
+            <p className="portfolio-lede text-[#1a1a1a]/60 dark:text-gray-400 max-w-md">
+              I’m open to WordPress projects and web development roles.
             </p>
           </div>
 
@@ -646,8 +645,8 @@ const ContactView = () => {
           </div>
           
           <div className="flex gap-6 mt-auto">
-            <a href="#" className="font-mono text-xs font-bold uppercase tracking-widest border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">LinkedIn [Placeholder]</a>
-            <a href="#" className="font-mono text-xs font-bold uppercase tracking-widest border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">GitHub [Placeholder]</a>
+            <a href="#" className="font-mono text-xs font-bold border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">LinkedIn [Placeholder]</a>
+            <a href="#" className="font-mono text-xs font-bold border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">GitHub [Placeholder]</a>
           </div>
         </div>
 
@@ -657,36 +656,36 @@ const ContactView = () => {
           
           <form onSubmit={handleSubmit} className="flex flex-col gap-8 relative z-10">
             <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/80 dark:text-gray-400">Name</label>
+              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Name</label>
               <input required type="text" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="Your name" />
             </div>
             
             <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/80 dark:text-gray-400">Email</label>
+              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Email</label>
               <input required type="email" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="your@email.com" />
             </div>
 
             <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/80 dark:text-gray-400">Subject</label>
+              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Subject</label>
               <input required type="text" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="Project inquiry" />
             </div>
 
             <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/80 dark:text-gray-400">Message</label>
+              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Message</label>
               <textarea required rows="4" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans resize-none text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="How can we work together?"></textarea>
             </div>
 
             <button 
               type="submit" 
               disabled={formStatus !== 'idle'}
-              className="mt-4 bg-[#1a1a1a] text-white dark:bg-white dark:text-[#111111] py-5 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#0891b2] dark:hover:bg-[#00e5ff] hover:text-white transition-colors disabled:opacity-50 flex justify-center items-center rounded-[1rem] shadow-lg backdrop-blur-md"
+              className="mt-4 bg-[#1a1a1a] text-white dark:bg-white dark:text-[#111111] py-5 font-mono text-xs font-bold hover:bg-[#0891b2] dark:hover:bg-[#00e5ff] hover:text-white transition-colors disabled:opacity-50 flex justify-center items-center rounded-[1rem] shadow-lg backdrop-blur-md"
             >
               {formStatus === 'idle' && 'Send Message'}
               {formStatus === 'submitting' && 'Sending...'}
               {formStatus === 'success' && 'Message Sent (Simulation)'}
             </button>
             
-            <p className="text-[10px] font-mono text-[#1a1a1a]/50 dark:text-gray-500 text-center uppercase tracking-widest mt-2 font-bold">
+            <p className="text-[10px] font-mono text-[#1a1a1a]/50 dark:text-gray-500 text-center mt-2 font-bold">
               Note: Form currently requires backend integration.
             </p>
           </form>
@@ -709,18 +708,18 @@ const Footer = () => {
              <Hexagon className="w-10 h-10 text-[#0891b2] dark:text-[#00e5ff]" strokeWidth={1.5} />
              <span className="absolute font-bold text-[12px] tracking-tighter text-[#1a1a1a] dark:text-white">MSH</span>
           </div>
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#1a1a1a] dark:text-white">Muhammad Salman Hakim</span>
-          <span className="text-[#1a1a1a]/60 dark:text-gray-400 text-xs font-mono tracking-widest">Web Programmer & Developer</span>
+          <span className="font-mono text-xs font-bold text-[#1a1a1a] dark:text-white">Muhammad Salman Hakim</span>
+          <span className="text-[#1a1a1a]/60 dark:text-gray-400 text-xs font-mono">Web Programmer & Developer</span>
         </div>
 
         <button 
           onClick={scrollToTop}
-          className="font-mono text-xs font-bold uppercase tracking-widest flex items-center gap-2 text-[#1a1a1a] dark:text-white hover:text-[#7e22ce] dark:hover:text-[#a855f7] transition-colors bg-white/50 dark:bg-[#1a1a1a]/50 px-6 py-3 rounded-full border border-[#1a1a1a]/10 dark:border-white/10"
+          className="font-mono text-xs font-bold flex items-center gap-2 text-[#1a1a1a] dark:text-white hover:text-[#7e22ce] dark:hover:text-[#a855f7] transition-colors bg-white/50 dark:bg-[#1a1a1a]/50 px-6 py-3 rounded-full border border-[#1a1a1a]/10 dark:border-white/10"
         >
           Back to top <ArrowUpRight className="-rotate-45" size={16} />
         </button>
 
-        <div className="text-[#1a1a1a]/50 dark:text-gray-500 font-mono text-[10px] font-bold uppercase tracking-widest">
+        <div className="text-[#1a1a1a]/50 dark:text-gray-500 font-mono text-[10px] font-bold">
           &copy; {year} MSH. All Rights Reserved.
         </div>
       </div>
