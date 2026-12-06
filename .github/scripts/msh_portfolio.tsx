@@ -237,6 +237,79 @@ const ProjectArtwork = ({ project, detail = false }) => {
   );
 };
 
+const BrowserStack = () => {
+  const hostRef = useRef(null);
+  useEffect(() => {
+    const host = hostRef.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!host || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+    let generation = 0, dispose, timer, idle;
+    let visible = false, disposed = false;
+    const cancel = () => {
+      generation++;
+      window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      idle = undefined;
+      dispose?.();
+      dispose = undefined;
+    };
+    const load = () => {
+      if (!visible || disposed || motion.matches || navigator.connection?.saveData || dispose) return;
+      const revision = ++generation;
+      const start = async () => {
+        if (revision !== generation) return;
+        try {
+          // This local, pinned bundle is optional and never blocks the home route.
+          const { mountBrowserStack } = await import('./hero-scene.js?v=motion-1');
+          if (revision === generation && !motion.matches && visible) dispose = mountBrowserStack(host);
+        } catch {
+          // Retain the static illustration if the network or graphics driver fails.
+        }
+      };
+      window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(start, { timeout: 1100 });
+      else timer = window.setTimeout(start, 180);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) load();
+    });
+    const change = () => { if (motion.matches) cancel(); else load(); };
+    observer.observe(host);
+    motion.addEventListener('change', change);
+    return () => {
+      disposed = true;
+      cancel();
+      observer.disconnect();
+      motion.removeEventListener('change', change);
+    };
+  }, []);
+
+  return (
+    <div className="portfolio-browser-stack" ref={hostRef} aria-hidden="true">
+      <svg className="portfolio-browser-static" viewBox="0 0 360 290" fill="none" preserveAspectRatio="xMidYMid meet">
+        <g strokeLinejoin="round">
+          <path className="portfolio-browser-rear" d="M86 56 323 75 306 222 69 203Z" />
+          <path className="portfolio-browser-rear" d="M74 72 311 91 294 238 57 219Z" />
+          <g transform="translate(61 89) matrix(1 .08 -.114 .98 0 0)">
+            <rect className="portfolio-browser-front" x="0" y="0" width="237" height="147" />
+            <path className="portfolio-browser-rule" d="M0 24H237 M18 76H122 M18 89H91" />
+            <path className="portfolio-browser-accent" d="M18 61H101" strokeWidth="6" />
+            <path className="portfolio-browser-purple" d="M18 44H53 M18 114H57" strokeWidth="5" />
+            <circle className="portfolio-browser-dot" cx="15" cy="12" r="2.5" />
+            <path className="portfolio-browser-rule" d="M24 12H35" strokeWidth="3" strokeDasharray="4 3" />
+            <rect className="portfolio-browser-rear" x="151" y="55" width="56" height="59" />
+            <path className="portfolio-browser-purple" d="M160 65H167" strokeWidth="5" />
+            <path className="portfolio-browser-accent" d="M160 87H195" strokeWidth="3" />
+            <path className="portfolio-browser-rule" d="M160 76H184 M160 99H195" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+};
+
 // 3. Views
 const HomeView = ({ setView }) => {
   const expIcons = [<Code size={24} />, <Briefcase size={24} />, <Layers size={24} />, <Monitor size={24} />];
@@ -251,7 +324,7 @@ const HomeView = ({ setView }) => {
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 md:pt-10 pb-16 md:pb-32 relative z-10"
     >
       {/* Code Themed Hero Section */}
-      <section className="flex flex-col justify-center portfolio-intro relative w-full mb-12 md:mb-20 select-none">
+      <section className="portfolio-intro relative w-full mb-12 md:mb-20 select-none">
         <div className="absolute top-0 left-0">
           <span className="font-mono text-sm text-gray-600 italic block mb-1">&lt;html&gt;</span>
           <span className="font-mono text-sm text-gray-600 italic block ml-4">&lt;body&gt;</span>
@@ -291,9 +364,7 @@ const HomeView = ({ setView }) => {
           </div>
         </div>
 
-        <div className="hidden sm:flex absolute right-0 top-1/2 -rotate-90 origin-right text-gray-600 font-mono text-xs items-center gap-4">
-           scroll down <span className="rotate-90">→</span>
-        </div>
+        <BrowserStack />
       </section>
 
       {/* Experience Section */}
