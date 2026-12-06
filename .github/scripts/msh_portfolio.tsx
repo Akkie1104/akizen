@@ -23,7 +23,7 @@ const EXPERIENCE = [
     company: "5R Strategic Consultancy Sdn Bhd",
     period: "2023 - 2025",
     details: [
-      "Web development using WordPress for Yayasan Bank Rakyat and FAMA.",
+      "Web development using WordPress for Yayasan Bank Rakyat.",
       "Maintaining and conducting quality checking for websites.",
       "Database management and optimization."
     ]
@@ -59,7 +59,7 @@ const EDUCATION = [
     degree: "Bachelor of Computer Science (Hons.) Netcentric Computing",
     period: "2020 - 2023",
     highlight: "CGPA: 3.44",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/UiTM_logo.svg/300px-UiTM_logo.svg.png"
+    logo: "./images/uitm.png"
   },
   {
     id: 'edu-2',
@@ -67,7 +67,7 @@ const EDUCATION = [
     degree: "Diploma in Computer Science",
     period: "2018 - 2020",
     highlight: "CGPA: 3.23 | MUET Band 4",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/UiTM_logo.svg/300px-UiTM_logo.svg.png"
+    logo: "./images/uitm.png"
   },
   {
     id: 'edu-3',
@@ -75,7 +75,7 @@ const EDUCATION = [
     degree: "Sijil Pelajaran Malaysia (SPM)",
     period: "2016 - 2017",
     highlight: "Result: 5A 2B 1C",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Logo_MRSM.svg/300px-Logo_MRSM.svg.png"
+    logo: "./images/mrsm-sultan-azlan-shah.png"
   }
 ];
 
@@ -96,19 +96,6 @@ const PROJECTS = [
     problem: "Required a scalable, accessible, and highly available corporate portal to serve stakeholders and the general public with up-to-date foundation information.",
     contribution: "Developed structural pages, implemented the core theme using WordPress, and currently manage database integrity and routine quality checks.",
     tech: ["WordPress", "PHP", "MySQL", "HTML", "CSS"],
-    demo: "#",
-    source: null
-  },
-  {
-    id: 'prj-2',
-    title: "FAMA Web Portal",
-    artwork: { file: "fama.png", kind: "logo", alt: "" },
-    category: "Web Development",
-    year: "2023",
-    shortDesc: "Digital web portal development and structural management.",
-    problem: "Modernization of legacy systems to provide a cleaner interface and more reliable information distribution framework.",
-    contribution: "Handled WordPress configuration, UI implementation, and ongoing quality assurance to ensure uptime and performance.",
-    tech: ["WordPress", "PHP", "HTML", "CSS", "MySQL"],
     demo: "#",
     source: null
   },
@@ -374,8 +361,8 @@ const HomeView = ({ setView }) => {
                   {edu.period}
                 </span>
                 {edu.logo && (
-                  <div className="bg-white p-2 rounded-xl shadow-sm border border-[#1a1a1a]/10 dark:border-white/10">
-                    <img src={edu.logo} alt={edu.institution} className="h-10 w-auto object-contain" />
+                  <div className="education-mark rounded-xl shadow-sm">
+                    <img src={edu.logo} alt="" width="120" height="50" decoding="async" />
                   </div>
                 )}
               </div>
