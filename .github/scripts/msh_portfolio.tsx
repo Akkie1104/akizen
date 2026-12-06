@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ArrowUpRight, X, Mail, Phone, MapPin, Menu, Hexagon, Code, GraduationCap, Briefcase, Monitor, BookOpen, Award, Layers, Mic } from 'lucide-react';
@@ -96,8 +96,7 @@ const PROJECTS = [
     problem: "The foundation needed a public website to share its latest information.",
     contribution: "I built pages and worked on the WordPress theme. I also helped maintain the site and test changes.",
     tech: ["WordPress", "PHP", "MySQL", "HTML", "CSS"],
-    demo: "#",
-    source: null
+    reference: { href: "https://www.yayasanbankrakyat.com.my/", label: "Visit official website" }
   },
   {
     id: 'prj-3',
@@ -109,8 +108,7 @@ const PROJECTS = [
     problem: "The game gives beginners a way to practise C++ syntax and logic through short challenges.",
     contribution: "I designed and built the core gameplay, lessons and logic puzzles. The project won a gold medal at i-Spike Innovation.",
     tech: ["C++", "Gamification", "Logic Design"],
-    demo: null,
-    source: "#"
+    reference: { href: "https://ir.uitm.edu.my/id/eprint/74975/", label: "Read the UiTM paper" }
   }
 ];
 
@@ -284,10 +282,13 @@ const HomeView = ({ setView }) => {
           </p>
           <span className="font-mono text-sm text-gray-600 italic block ml-2 sm:ml-8">&lt;/p&gt;</span>
           
-          <div className="mt-12 pl-3 sm:pl-8 md:pl-16">
-            <button 
+          <div className="portfolio-intro-actions pl-3 sm:pl-8 md:pl-16">
+            <button type="button" onClick={() => setView('projects')} className="portfolio-cta portfolio-cta--primary">
+              View projects <ArrowUpRight aria-hidden="true" size={16} />
+            </button>
+            <button type="button" 
               onClick={() => setView('contact')} 
-              className="group relative px-10 py-4 bg-transparent border border-[#00e5ff] text-[#00e5ff] font-mono text-sm overflow-hidden transition-colors hover:shadow-[0_0_15px_rgba(0,229,255,0.3)]"
+              className="portfolio-cta portfolio-cta--secondary"
             >
               <span className="relative z-10 transition-colors duration-300">Contact me</span>
             </button>
@@ -427,6 +428,27 @@ const HomeView = ({ setView }) => {
 const ProjectsView = () => {
   const [filter, setFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+  const dialogRef = useRef(null);
+  const projectTrigger = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!selectedProject || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector('button')?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedProject]);
+
+  const closeProject = () => {
+    dialogRef.current?.close();
+    setSelectedProject(null);
+    projectTrigger.current?.focus();
+  };
 
   const filters = ['All', 'Web Development', 'Application'];
   
@@ -455,6 +477,8 @@ const ProjectsView = () => {
         {filters.map(f => (
           <button 
             key={f}
+            type="button"
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
             className={`font-mono text-xs font-bold px-6 py-3 rounded-full transition-all border ${
               filter === f 
@@ -468,28 +492,23 @@ const ProjectsView = () => {
       </div>
 
       {/* Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <motion.div layout className="portfolio-project-grid">
         <AnimatePresence>
           {filteredProjects.map(project => (
-            <motion.div 
+            <motion.article 
               layout
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
               key={project.id} 
-              className="group cursor-pointer flex flex-col bg-white/60 dark:bg-[#111111]/60 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 p-4 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-[#0891b2]/50 dark:hover:border-[#00e5ff]/50 transition-all"
-              onClick={() => setSelectedProject(project)}
+              className="portfolio-project-card relative flex flex-col bg-white/60 dark:bg-[#111111]/60 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 p-4 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-[#0891b2]/50 dark:hover:border-[#00e5ff]/50 transition-all"
             >
-              <div className="aspect-[4/3] w-full bg-[#f5f5dc] dark:bg-[#1a1a1a] border border-[#1a1a1a]/10 dark:border-white/5 rounded-[1.5rem] mb-6 flex items-center justify-center relative overflow-hidden">
+              <div className="portfolio-card-art w-full bg-[#f5f5dc] dark:bg-[#1a1a1a] border border-[#1a1a1a]/10 dark:border-white/5 rounded-[1.5rem] mb-6 flex items-center justify-center relative overflow-hidden">
                 <ProjectArtwork project={project} />
-                <div className="absolute inset-0 bg-[#1a1a1a]/5 dark:bg-white/5 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-all flex items-center justify-center z-20">
-                  <div className="bg-[#1a1a1a] dark:bg-white text-white dark:text-[#111111] rounded-full px-6 py-3 font-mono text-xs font-bold flex items-center gap-2 shadow-xl">
-                    View Project <ArrowUpRight size={16} />
-                  </div>
-                </div>
+
               </div>
-              <div className="px-2">
+              <div className="portfolio-card-body px-2">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="font-bold tracking-tight text-xl text-[#1a1a1a] dark:text-white">{project.title}</h3>
                   <span className="font-mono text-[10px] text-white bg-[#1a1a1a] dark:bg-white dark:text-[#111111] font-bold px-3 py-1 rounded-full">{project.year}</span>
@@ -504,27 +523,35 @@ const ProjectsView = () => {
                   ))}
                   {project.tech.length > 3 && <span className="text-[9px] font-mono font-bold text-[#1a1a1a]/70 dark:text-gray-300 border border-[#1a1a1a]/10 dark:border-white/10 bg-white/50 dark:bg-[#1a1a1a]/50 rounded-lg px-2 py-1">+{project.tech.length - 3}</span>}
                 </div>
+                <button
+                  type="button"
+                  className="portfolio-card-link"
+                  aria-label={'View project: ' + project.title}
+                  onClick={event => { projectTrigger.current = event.currentTarget; setSelectedProject(project); }}
+                >
+                  View project <ArrowUpRight aria-hidden="true" size={16} />
+                </button>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </AnimatePresence>
       </motion.div>
 
       {/* Render above the animated view so the mobile header cannot cover Close. */}
-      {createPortal(<AnimatePresence>
-        {selectedProject && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-[#f5f5dc]/90 dark:bg-[#111111]/95 backdrop-blur-2xl flex flex-col overflow-y-auto"
+      {selectedProject && createPortal(
+          <dialog
+            ref={dialogRef}
+            aria-labelledby="portfolio-dialog-title"
+            onCancel={event => { event.preventDefault(); closeProject(); }}
+            className="portfolio-project-dialog fixed inset-0 z-[100] bg-[#f5f5dc]/90 dark:bg-[#111111]/95 backdrop-blur-2xl flex flex-col overflow-y-auto"
           >
             {/* Modal Header */}
             <div className="sticky top-0 bg-[#f5f5dc]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-xl border-b border-[#1a1a1a]/10 dark:border-white/10 px-6 py-4 flex justify-between items-center z-10 shadow-sm">
               <span className="font-mono text-xs font-bold text-[#0891b2] dark:text-[#00e5ff]">&lt;Project Details /&gt;</span>
               <button 
                 aria-label="Close project details"
-                onClick={() => setSelectedProject(null)}
+                type="button"
+                onClick={closeProject}
                 className="p-3 bg-white/50 dark:bg-black/20 backdrop-blur-md rounded-full border border-[#1a1a1a]/20 dark:border-white/20 hover:bg-[#1a1a1a] dark:hover:bg-white hover:text-white dark:hover:text-[#111111] transition-all flex items-center justify-center text-[#1a1a1a] dark:text-white"
               >
                 <X size={20} />
@@ -536,7 +563,7 @@ const ProjectsView = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 <div className="lg:col-span-8 flex flex-col gap-8">
                   <div>
-                    <h2 className="portfolio-detail-title font-black mb-4 text-[#1a1a1a] dark:text-white">{selectedProject.title}</h2>
+                    <h2 id="portfolio-dialog-title" className="portfolio-detail-title font-black mb-4 text-[#1a1a1a] dark:text-white">{selectedProject.title}</h2>
                     <div className="flex gap-4 font-mono font-bold text-sm text-[#7e22ce] dark:text-[#a855f7] mb-8 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-8">
                       <span>{selectedProject.category}</span>
                       <span className="text-[#1a1a1a]/30 dark:text-white/30">|</span>
@@ -546,7 +573,7 @@ const ProjectsView = () => {
 
                   <ProjectArtwork key={selectedProject.id} project={selectedProject} detail />
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
+                  <div className="portfolio-detail-copy grid grid-cols-1 md:grid-cols-2">
                     <div className="bg-white/40 dark:bg-[#1a1a1a]/40 p-8 rounded-[2rem] border border-[#1a1a1a]/10 dark:border-white/10">
                       <h4 className="font-mono text-xs font-bold text-[#0891b2] dark:text-[#00e5ff] mb-4 border-b border-[#1a1a1a]/10 dark:border-white/10 pb-4">Project goal</h4>
                       <p className="text-[#1a1a1a]/80 dark:text-gray-300 text-sm leading-relaxed font-sans">{selectedProject.problem}</p>
@@ -571,131 +598,44 @@ const ProjectsView = () => {
                   </div>
 
                   <div className="flex flex-col gap-4">
-                    {selectedProject.demo && (
-                      <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-[#0891b2] dark:bg-[#00e5ff] text-white dark:text-[#111111] rounded-[1.5rem] font-mono text-xs font-bold text-center hover:bg-[#1a1a1a] dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 shadow-[0_0_15px_rgba(8,145,178,0.4)] dark:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
-                        Live Demo <ArrowUpRight size={18} />
-                      </a>
-                    )}
-                    {selectedProject.source && (
-                      <a href={selectedProject.source} target="_blank" rel="noopener noreferrer" className="w-full py-5 bg-white/40 dark:bg-[#1a1a1a]/40 border border-[#1a1a1a]/20 dark:border-white/20 rounded-[1.5rem] font-mono text-xs font-bold text-center hover:bg-[#1a1a1a] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] transition-colors flex items-center justify-center gap-3 text-[#1a1a1a] dark:text-white">
-                        Source Code <ArrowUpRight size={18} />
-                      </a>
-                    )}
+                    <a href={selectedProject.reference.href} target="_blank" rel="noopener noreferrer" className="portfolio-cta portfolio-cta--primary">
+                      {selectedProject.reference.label} <ArrowUpRight aria-hidden="true" size={16} />
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>, document.body)}
+          </dialog>, document.body)}
     </motion.div>
   );
 };
 
-const ContactView = () => {
-  const [formStatus, setFormStatus] = useState('idle');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormStatus('submitting');
-    setTimeout(() => {
-      setFormStatus('success');
-      setTimeout(() => setFormStatus('idle'), 3000);
-    }, 1500);
-  };
-
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 lg:pt-20 pb-16 lg:pb-32 min-h-[80vh] flex flex-col relative z-10"
-    >
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-20">
-        {/* Contact Info */}
-        <div className="flex flex-col gap-12">
-          <div>
-            <span className="font-mono text-sm text-[#7e22ce] dark:text-[#a855f7] italic mb-4 block">&lt;section id="contact"&gt;</span>
-            <h1 className="portfolio-page-title font-black mb-8 text-[#1a1a1a] dark:text-white">Get in touch</h1>
-            <p className="portfolio-lede text-[#1a1a1a]/60 dark:text-gray-400 max-w-md">
-              I’m open to WordPress projects and web development roles.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-8 font-mono text-sm border-t border-[#1a1a1a]/10 dark:border-white/10 pt-12">
-            <a href="mailto:mmmsalmanhakim@gmail.com" className="flex items-center gap-3 sm:gap-6 group text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">
-              <div className="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-[1rem] border border-[#1a1a1a]/20 dark:border-white/20 flex items-center justify-center group-hover:bg-[#0891b2] dark:group-hover:bg-[#00e5ff] group-hover:border-[#0891b2] dark:group-hover:border-[#00e5ff] group-hover:text-white dark:group-hover:text-[#111111] transition-all bg-white/40 dark:bg-black/20 shadow-sm">
-                <Mail size={20} />
-              </div>
-              <span className="font-bold min-w-0 text-base md:text-lg break-all">mmmsalmanhakim@gmail.com</span>
-            </a>
-            
-            <a href="tel:+60174202904" className="flex items-center gap-3 sm:gap-6 group text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">
-              <div className="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-[1rem] border border-[#1a1a1a]/20 dark:border-white/20 flex items-center justify-center group-hover:bg-[#0891b2] dark:group-hover:bg-[#00e5ff] group-hover:border-[#0891b2] dark:group-hover:border-[#00e5ff] group-hover:text-white dark:group-hover:text-[#111111] transition-all bg-white/40 dark:bg-black/20 shadow-sm">
-                <Phone size={20} />
-              </div>
-              <span className="font-bold text-lg">+60 17-420 2904</span>
-            </a>
-
-            <div className="flex items-center gap-6 text-[#1a1a1a]/60 dark:text-gray-400">
-              <div className="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-[1rem] border border-[#1a1a1a]/10 dark:border-white/10 flex items-center justify-center bg-white/20 dark:bg-black/10">
-                <MapPin size={20} />
-              </div>
-              <span className="font-bold text-lg">Teluk Intan, Perak, Malaysia</span>
-            </div>
-          </div>
-          
-          <div className="flex gap-6 mt-auto">
-            <a href="#" className="font-mono text-xs font-bold border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">LinkedIn [Placeholder]</a>
-            <a href="#" className="font-mono text-xs font-bold border-b-2 border-[#7e22ce] dark:border-[#a855f7] pb-1 text-[#1a1a1a] dark:text-white hover:text-[#0891b2] dark:hover:text-[#00e5ff] transition-colors">GitHub [Placeholder]</a>
-          </div>
-        </div>
-
-        {/* Contact Form */}
-        <div className="bg-white/60 dark:bg-[#111111]/60 backdrop-blur-xl p-8 md:p-12 border border-[#1a1a1a]/10 dark:border-white/5 rounded-[2.5rem] shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#0891b2]/10 dark:bg-[#00e5ff]/5 rounded-full blur-3xl"></div>
-          
-          <form onSubmit={handleSubmit} className="flex flex-col gap-8 relative z-10">
-            <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Name</label>
-              <input required type="text" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="Your name" />
-            </div>
-            
-            <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Email</label>
-              <input required type="email" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="your@email.com" />
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Subject</label>
-              <input required type="text" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="Project inquiry" />
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <label className="font-mono text-xs font-bold text-[#1a1a1a]/80 dark:text-gray-400">Message</label>
-              <textarea required rows="4" className="bg-[#f5f5dc]/50 dark:bg-[#1a1a1a]/50 backdrop-blur-md border border-[#1a1a1a]/10 dark:border-white/10 px-5 py-4 focus:outline-none focus:border-[#0891b2] dark:focus:border-[#00e5ff] transition-colors rounded-[1rem] font-sans resize-none text-[#1a1a1a] dark:text-white placeholder:text-[#1a1a1a]/30 dark:placeholder:text-white/20 font-bold" placeholder="How can we work together?"></textarea>
-            </div>
-
-            <button 
-              type="submit" 
-              disabled={formStatus !== 'idle'}
-              className="mt-4 bg-[#1a1a1a] text-white dark:bg-white dark:text-[#111111] py-5 font-mono text-xs font-bold hover:bg-[#0891b2] dark:hover:bg-[#00e5ff] hover:text-white transition-colors disabled:opacity-50 flex justify-center items-center rounded-[1rem] shadow-lg backdrop-blur-md"
-            >
-              {formStatus === 'idle' && 'Send Message'}
-              {formStatus === 'submitting' && 'Sending...'}
-              {formStatus === 'success' && 'Message Sent (Simulation)'}
-            </button>
-            
-            <p className="text-[10px] font-mono text-[#1a1a1a]/50 dark:text-gray-500 text-center mt-2 font-bold">
-              Note: Form currently requires backend integration.
-            </p>
-          </form>
+const ContactView = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -12 }}
+    className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 lg:pt-20 pb-16 lg:pb-32 relative z-10"
+  >
+    <div className="portfolio-contact-grid">
+      <div>
+        <h1 className="portfolio-page-title font-black text-[#1a1a1a] dark:text-white">Get in touch</h1>
+        <p className="portfolio-lede text-[#1a1a1a]/60 dark:text-gray-400">I’m open to WordPress projects and web development roles.</p>
+      </div>
+      <div className="portfolio-contact-card bg-white/60 dark:bg-[#111111]/60 border border-[#1a1a1a]/10 dark:border-white/10 rounded-[2rem] shadow-sm">
+        <h2 className="text-xl font-bold text-[#1a1a1a] dark:text-white">Email me</h2>
+        <p className="portfolio-lede text-[#1a1a1a]/80 dark:text-gray-300">Tell me a little about the project or role and how to reach you.</p>
+        <a className="portfolio-email-address" href="mailto:mmmsalmanhakim@gmail.com">mmmsalmanhakim@gmail.com</a>
+        <a className="portfolio-cta portfolio-cta--primary" href="mailto:mmmsalmanhakim@gmail.com"><Mail aria-hidden="true" size={17} /> Open email app</a>
+        <div className="portfolio-contact-links border-t border-[#1a1a1a]/10 dark:border-white/10">
+          <a href="tel:+60174202904">Call me</a>
+          <a href="https://github.com/Akkie1104" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" size={14} /></a>
+          <span>Teluk Intan, Perak, Malaysia</span>
         </div>
       </div>
-    </motion.div>
-  );
-};
+    </div>
+  </motion.div>
+);
 
 // 4. Footer
 const Footer = () => {
@@ -731,8 +671,31 @@ const Footer = () => {
 
 // --- MAIN APP ENTRY ---
 
+const viewFromHash = () => {
+  const hash = window.location.hash.slice(1);
+  return hash === 'projects' || hash === 'contact' ? hash : 'home';
+};
+
 export default function App() {
-  const [view, setView] = useState('home');
+  const [view, setCurrentView] = useState(viewFromHash);
+  const setView = (next) => {
+    if (next === viewFromHash()) return;
+    const url = new URL(window.location.href);
+    url.hash = next === 'home' ? '' : next;
+    window.history.pushState(null, '', url);
+    setCurrentView(next);
+  };
+
+  useEffect(() => {
+    const syncView = () => setCurrentView(viewFromHash());
+    window.addEventListener('hashchange', syncView);
+    window.addEventListener('popstate', syncView);
+    return () => {
+      window.removeEventListener('hashchange', syncView);
+      window.removeEventListener('popstate', syncView);
+    };
+  }, []);
+  useEffect(() => window.scrollTo(0, 0), [view]);
   const [theme, setTheme] = useState('dark'); // Default to dark for this concept
 
   useEffect(() => {
