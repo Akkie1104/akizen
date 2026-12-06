@@ -98,3 +98,6 @@
 @media (min-width: 640px) { .portfolio-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; } }
 @media (min-width: 960px) { .portfolio-contact-grid { grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:3rem; } }
 @media (prefers-reduced-motion: reduce) { .portfolio-cta { transition:none; } }
+/* Match the dark-on-light text in the cards without adding a new accent. */
+html:not(.dark) .portfolio-card-link { color:#1a1a1a; }
+.portfolio-card-link:hover { text-decoration:underline; text-underline-offset:.2em; }
